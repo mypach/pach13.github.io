@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SOTC Food Express - วิทยาลัยเทคนิคสว่างแดนดิน</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Font: Prompt -->
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        sotc: {
+                            blue: '#0055A5',
+                            dark: '#003B73',
+                            lightblue: '#E6F0FA',
+                            yellow: '#F5A623',
+                            gold: '#FFC72C',
+                            bg: '#F4F7FA'
+                        }
+                    },
+                    fontFamily: { sans: ['Prompt', 'sans-serif'] }
+                }
+            }
+        }
+    </script>
+    <style>
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        .page { display: none; }
+        .page.active { display: block; animation: fadeIn 0.25s ease-in-out; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+    </style>
+</head>
+<body class="bg-slate-900 font-sans flex justify-center items-center min-h-screen p-0 sm:p-4">
+
+    <!-- Mobile Frame Container -->
+    <div class="w-full max-w-md bg-sotc-bg min-h-screen sm:min-h-[850px] sm:max-h-[850px] sm:rounded-[40px] shadow-2xl overflow-hidden flex flex-col relative border-0 sm:border-[8px] sm:border-slate-800">
+        
+        <!-- TOP HEADER -->
+        <header class="bg-gradient-to-r from-sotc-dark via-sotc-blue to-sotc-dark text-white p-4 sticky top-0 z-30 shadow-md border-b-2 border-sotc-yellow">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center space-x-2.5">
+                    <div class="w-10 h-10 bg-sotc-yellow rounded-full flex items-center justify-center font-bold text-sotc-dark shadow-md ring-2 ring-white/30">
+                        <i class="fa-solid fa-gear text-lg animate-spin" style="animation-duration: 12s;"></i>
+                    </div>
+                    <div>
+                        <div class="flex items-center space-x-1">
+                            <h1 class="font-bold text-sm leading-none">SOTC Food Express</h1>
+                            <span class="bg-sotc-yellow text-sotc-dark text-[9px] font-extrabold px-1.5 py-0.2 rounded">PRO</span>
+                        </div>
+                        <p class="text-[11px] text-blue-200 mt-0.5">วิทยาลัยเทคนิคสว่างแดนดิน</p>
+                    </div>
+                </div>
+                <div class="flex items-center space-x-1">
+                    <button onclick="showPage('page-notifications')" class="relative p-2 text-sotc-yellow hover:text-white transition">
+                        <i class="fa-regular fa-bell text-lg"></i>
+                        <span class="absolute top-1 right-1 w-2.5 h-2.5 bg-red-500 rounded-full border-2 border-sotc-dark"></span>
+                    </button>
+                    <button onclick="toggleMenu()" class="p-2 text-white hover:text-sotc-yellow transition">
+                        <i class="fa-solid fa-bars text-lg"></i>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- MAIN NAVIGATION DRAWER (Slide Menu for extra pages) -->
+        <div id="side-drawer" class="absolute inset-0 bg-black/60 z-50 hidden transition-opacity duration-300" onclick="toggleMenu()">
+            <div class="w-3/4 h-full bg-white p-5 flex flex-col justify-between shadow-2xl" onclick="event.stopPropagation()">
+                <div>
+                    <div class="flex items-center space-x-3 pb-4 border-b">
+                        <div class="w-12 h-12 bg-sotc-blue text-sotc-yellow rounded-full flex items-center justify-center text-xl font-bold">
+                            <i class="fa-solid fa-user-graduate"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-sm text-gray-800">เด็กเทคนิค สว่างฯ</h3>
+                            <p class="text-xs text-sotc-blue font-medium">แผนกวิชาช่างไฟฟ้า</p>
+                        </div>
+                    </div>
+                    <nav class="mt-4 space-y-1">
+                        <button onclick="navAndClose('page-home')" class="w-full text-left px-3 py-2.5 text-xs font-semibold text-gray-700 hover:bg-sotc-lightblue hover:text-sotc-blue rounded-lg flex items-center space-x-3">
+                            <i class="fa-solid fa-house w-5 text-sotc-blue"></i> <span>1. หน้าแรก (Home)</span>
+                        </button>
+                        <button onclick="navAndClose('page-restaurants')" class="w-full text-left px-3 py-2.5 text-xs font-semibold text-gray-700 hover:bg-sotc-lightblue hover:text-sotc-blue rounded-lg flex items-center space-x-3">
+                            <i class="fa-solid fa-store w-5 text-sotc-blue"></i> <span>2. ร้านค้าทั้งหมด (Stores)</span>
+                        </button>
+                        <button onclick="navAndClose('page-menu')" class="w-full text-left px-3 py-2.5 text-xs font-semibold text-gray-700 hover:bg-sotc-lightblue hover:text-sotc-blue rounded-lg flex items-center space-x-3">
+                            <i class="fa-solid fa-utensils w-5 text-sotc-blue"></i> <span>3. เมนูหน้าร้าน (Menu)</span>
+                        </button>
+                        <button onclick="navAndClose('page-detail')" class="w-full text-left px-3 py-2.5 text-xs font-semibold text-gray-700 hover:bg-sotc-lightblue hover:text-sotc-blue rounded-lg flex items-center space-x-3">
+                            <i class="fa-solid fa-circle-info w-5 text-sotc-blue"></i> <span>4. รายละเอียดอาหาร (Detail)</span>
+                        </button>
+                        <button onclick="navAndClose('page-cart')" class="w-full text-left px-3 py-2.5 text-xs font-semibold text-gray-700 hover:bg-sotc-lightblue hover:text-sotc-blue rounded-lg flex items-center space-x-3">
+                            <i class="fa-solid fa-basket-shopping w-5 text-sotc-blue"></i> <span>5. ตะกร้าสินค้า (Cart)</span>
+                        </button>
+                        <button onclick="navAndClose('page-checkout')" class="w-full text-left px-3 py-2.5 text-xs font-semibold text-gray-700 hover:bg-sotc-lightblue hover:text-sotc-blue rounded-lg flex items-center space-x-3">
+                            <i class="fa-solid fa-qrcode w-5 text-sotc-blue"></i> <span>6. ชำระเงิน (Checkout)</span>
+                        </button>
+                        <button onclick="navAndClose('page-tracking')" class="w-full text-left px-3 py-2.5 text-xs font-semibold text-gray-700 hover:bg-sotc-lightblue hover:text-sotc-blue rounded-lg flex items-center space-x-3">
+                            <i class="fa-solid fa-motorcycle w-5 text-sotc-blue"></i> <span>7. ติดตามสถานะ (Tracking)</span>
+                        </button>
+                        <button onclick="navAndClose('page-history')" class="w-full text-left px-3 py-2.5 text-xs font-semibold text-gray-700 hover:bg-sotc-lightblue hover:text-sotc-blue rounded-lg flex items-center space-x-3">
+                            <i class="fa-solid fa-clock-rotate-left w-5 text-sotc-blue"></i> <span>8. ประวัติสั่งซื้อ (History)</span>
+                        </button>
+                        <button onclick="navAndClose('page-notifications')" class="w-full text-left px-3 py-2.5 text-xs font-semibold text-gray-700 hover:bg-sotc-lightblue hover:text-sotc-blue rounded-lg flex items-center space-x-3">
+                            <i class="fa-solid fa-bell w-5 text-sotc-blue"></i> <span>9. แจ้งเตือน (Notifications)</span>
+                        </button>
+                        <button onclick="navAndClose('page-profile')" class="w-full text-left px-3 py-2.5 text-xs font-semibold text-gray-700 hover:bg-sotc-lightblue hover:text-sotc-blue rounded-lg flex items-center space-x-3">
+                            <i class="fa-solid fa-user w-5 text-sotc-blue"></i> <span>10. โปรไฟล์ (Profile)</span>
+                        </button>
+                    </nav>
+                </div>
+                <button onclick="toggleMenu()" class="w-full bg-gray-100 text-gray-600 font-bold py-2 rounded-lg text-xs hover:bg-gray-200">
+                    ปิดเมนู
+                </button>
+            </div>
+        </div>
+
+        <!-- APP CONTENT BODY (10 PAGES CONTAINERS) -->
+        <main class="flex-1 overflow-y-auto p-4 pb-20 no-scrollbar">
+
+            <!-- PAGE 1: HOME -->
+            <div id="page-home" class="page active space-y-4">
+                <!-- Banner Slider -->
+                <div class="bg-gradient-to-r from-sotc-blue to-sotc-dark rounded-2xl p-4 text-white relative overflow-hidden shadow-lg border-b-4 border-sotc-yellow">
+                    <div class="relative z-10 w-2/3 space-y-1">
+                        <span class="bg-sotc-yellow text-sotc-dark text-[10px] font-extrabold px-2 py-0.5 rounded-full uppercase shadow-sm">โปรเด็ดวิทยาลัย</span>
+                        <h2 class="text-base font-bold leading-tight">สั่งล่วงหน้า พักเที่ยงปุ๊บ ได้กินปั๊บ!</h2>
+                        <p class="text-[11px] text-blue-100">ไม่ต้องต่อคิวนานที่โรงอาหาร</p>
+                    </div>
+                    <i class="fa-solid fa-burger absolute -right-2 -bottom-2 text-8xl text-white/10 rotate-12"></i>
+                </div>
+
+                <!-- Search -->
+                <div class="relative">
+                    <input type="text" placeholder="ค้นหาเมนูอร่อย ร้านค้าประจำวิทยาลัย..." class="w-full pl-9 pr-4 py-2 bg-white rounded-xl text-xs border border-gray-200 focus:outline-none focus:ring-2 focus:ring-sotc-blue shadow-sm">
+                    <i class="fa-solid fa-search absolute left-3 top-2.5 text-gray-400 text-xs"></i>
+                </div>
+
+                <!-- Categories Horizontal Scroll -->
+                <div>
+                    <h3 class="font-bold text-xs text-gray-800 mb-2">หมวดหมู่อาหารยอดฮิต</h3>
+                    <div class="flex space-x-3 overflow-x-auto no-scrollbar pb-1">
+                        <button onclick="showPage('page-restaurants')" class="flex-none bg-white p-2.5 rounded-xl shadow-sm text-center w-16 border border-gray-100 hover:border-sotc-yellow">
+                            <div class="w-9 h-9 bg-orange-100 text-orange-500 rounded-full flex items-center justify-center mx-auto mb-1 text-sm"><i class="fa-solid fa-bowl-rice"></i></div>
+                            <span class="text-[10px] font-medium text-gray-700 block">ตามสั่ง</span>
+                        </button>
+                        <button onclick="showPage('page-restaurants')" class="flex-none bg-white p-2.5 rounded-xl shadow-sm text-center w-16 border border-gray-100 hover:border-sotc-yellow">
+                            <div class="w-9 h-9 bg-red-100 text-red-500 rounded-full flex items-center justify-center mx-auto mb-1 text-sm"><i class="fa-solid fa-cloud-meatball"></i></div>
+                            <span class="text-[10px] font-medium text-gray-700 block">ก๋วยเตี๋ยว</span>
+                        </button>
+                        <button onclick="showPage('page-restaurants')" class="flex-none bg-white p-2.5 rounded-xl shadow-sm text-center w-16 border border-gray-100 hover:border-sotc-yellow">
+                            <div class="w-9 h-9 bg-amber-100 text-amber-600 rounded-full flex items-center justify-center mx-auto mb-1 text-sm"><i class="fa-solid fa-mug-hot"></i></div>
+                            <span class="text-[10px] font-medium text-gray-700 block">เครื่องดื่ม</span>
+                        </button>
+                        <button onclick="showPage('page-restaurants')" class="flex-none bg-white p-2.5 rounded-xl shadow-sm text-center w-16 border border-gray-100 hover:border-sotc-yellow">
+                            <div class="w-9 h-9 bg-pink-100 text-pink-500 rounded-full flex items-center justify-center mx-auto mb-1 text-sm"><i class="fa-solid fa-ice-cream"></i></div>
+                            <span class="text-[10px] font-medium text-gray-700 block">ของหวาน</span>
+                        </button>
+                        <button onclick="showPage('page-restaurants')" class="flex-none bg-white p-2.5 rounded-xl shadow-sm text-center w-16 border border-gray-100 hover:border-sotc-yellow">
+                            <div class="w-9 h-9 bg-green-100 text-green-600 rounded-full flex items-center justify-center mx-auto mb-1 text-sm"><i class="fa-solid fa-apple-whole"></i></div>
+                            <span class="text-[10px] font-medium text-gray-700 block">ผลไม้</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Featured Section -->
+                <div>
+                    <div class="flex justify-between items-center mb-2">
+                        <h3 class="font-bold text-xs text-gray-800">ร้านเด็ดประจำโรงอาหาร</h3>
+                        <button onclick="showPage('page-restaurants')" class="text-[11px] text-sotc-blue font-semibold">ดูทั้งหมด ></button>
+                    </div>
+                    <div class="space-y-2.5">
+                        <div onclick="showPage('page-menu')" class="bg-white p-2.5 rounded-xl shadow-sm border border-gray-100 flex items-center space-x-3 cursor-pointer hover:border-sotc-blue transition">
+                            <img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=200&q=80" class="w-16 h-16 rounded-lg object-cover">
+                            <div class="flex-1">
+                                <span class="bg-sotc-lightblue text-sotc-blue text-[9px] font-bold px-1.5 py-0.5 rounded">โซน A - ร้านที่ 3</span>
+                                <h4 class="font-bold text-xs text-gray-800 mt-0.5">ร้านป้าแต๋น ครัวเทคนิคสว่าง</h4>
+                                <p class="text-[10px] text-gray-500">อาหารตามสั่ง, กะเพราถาด, ข้าวไข่เจียว</p>
+                                <div class="flex items-center space-x-2 mt-1 text-[10px] text-gray-600">
+                                    <span><i class="fa-solid fa-star text-sotc-yellow"></i> 4.9</span>
+                                    <span>•</span>
+                                    <span><i class="fa-solid fa-clock text-blue-500"></i> 10-15 นาที</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PAGE 2: RESTAURANTS LISTING -->
+            <div id="page-restaurants" class="page space-y-3">
+                <div class="flex items-center justify-between border-b pb-2">
+                    <h3 class="font-bold text-sm text-gray-800">ร้านค้าทั้งหมดในวิทยาลัย</h3>
+                    <span class="text-xs text-gray-500">8 ร้านค้าพร้อมบริการ</span>
+                </div>
+                <div class="space-y-3">
+                    <div onclick="showPage('page-menu')" class="bg-white p-3 rounded-xl shadow-sm border flex space-x-3 cursor-pointer hover:border-sotc-blue">
+                        <img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=200&q=80" class="w-20 h-20 rounded-lg object-cover">
+                        <div class="flex-1">
+                            <h4 class="font-bold text-xs text-gray-800">1. ร้านป้าแต๋น ครัวเทคนิค</h4>
+                            <p class="text-[10px] text-gray-500">อาหารตามสั่ง รสเด็ดจัดจ้าน</p>
+                            <span class="inline-block bg-green-100 text-green-700 text-[9px] font-bold px-1.5 py-0.5 rounded mt-1">คิวว่าง (2 คิว)</span>
+                            <div class="flex justify-between items-center mt-2 text-xs">
+                                <span class="font-bold text-sotc-blue text-[11px]">เริ่มต้น ฿35</span>
+                                <span class="text-sotc-yellow font-bold text-[10px]">★ 4.9</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div onclick="showPage('page-menu')" class="bg-white p-3 rounded-xl shadow-sm border flex space-x-3 cursor-pointer hover:border-sotc-blue">
+                        <img src="https://images.unsplash.com/photo-1569718212165-3a8278d5f624?auto=format&fit=crop&w=200&q=80" class="w-20 h-20 rounded-lg object-cover">
+                        <div class="flex-1">
+                            <h4 class="font-bold text-xs text-gray-800">2. ก๋วยเตี๋ยวเรือลุงมี เทคนิคสว่าง</h4>
+                            <p class="text-[10px] text-gray-500">ก๋วยเตี๋ยวน้ำตกเข้มข้น หมู/เนื้อ</p>
+                            <span class="inline-block bg-orange-100 text-orange-700 text-[9px] font-bold px-1.5 py-0.5 rounded mt-1">ปานกลาง (5 คิว)</span>
+                            <div class="flex justify-between items-center mt-2 text-xs">
+                                <span class="font-bold text-sotc-blue text-[11px]">เริ่มต้น ฿40</span>
+                                <span class="text-sotc-yellow font-bold text-[10px]">★ 4.8</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PAGE 3: RESTAURANT MENU -->
+            <div id="page-menu" class="page space-y-3">
+                <div class="relative bg-sotc-blue text-white p-3 rounded-xl shadow-md">
+                    <h3 class="font-bold text-sm">ร้านป้าแต๋น ครัวเทคนิคสว่าง</h3>
+                    <p class="text-[11px] text-blue-200">อาคารศูนย์อาหาร โซน A ช่องที่ 3</p>
+                </div>
+                <h4 class="font-bold text-xs text-gray-800 mt-2">รายการอาหารทั้งหมด</h4>
+                <div class="grid grid-cols-2 gap-2.5">
+                    <div onclick="showPage('page-detail')" class="bg-white rounded-xl p-2 shadow-sm border cursor-pointer hover:border-sotc-yellow">
+                        <img src="https://images.unsplash.com/photo-1589301760014-d929f3979dbc?auto=format&fit=crop&w=300&q=80" class="w-full h-24 object-cover rounded-lg">
+                        <h5 class="font-bold text-xs mt-1.5 text-gray-800">ผัดกะเพราหมูกรอบ</h5>
+                        <p class="text-[9px] text-gray-500">เผ็ด ร้อน โดนใจ</p>
+                        <div class="flex justify-between items-center mt-2">
+                            <span class="font-bold text-xs text-sotc-blue">฿45</span>
+                            <button class="bg-sotc-yellow text-sotc-dark w-6 h-6 rounded-full font-bold text-xs flex items-center justify-center">+</button>
+                        </div>
+                    </div>
+                    <div onclick="showPage('page-detail')" class="bg-white rounded-xl p-2 shadow-sm border cursor-pointer hover:border-sotc-yellow">
+                        <img src="https://images.unsplash.com/photo-1603133872878-684f208fb84b?auto=format&fit=crop&w=300&q=80" class="w-full h-24 object-cover rounded-lg">
+                        <h5 class="font-bold text-xs mt-1.5 text-gray-800">ข้าวผัดหมูไข่ดาว</h5>
+                        <p class="text-[9px] text-gray-500">ข้าวนุ่ม อร่อยกลมกล่อม</p>
+                        <div class="flex justify-between items-center mt-2">
+                            <span class="font-bold text-xs text-sotc-blue">฿40</span>
+                            <button class="bg-sotc-yellow text-sotc-dark w-6 h-6 rounded-full font-bold text-xs flex items-center justify-center">+</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PAGE 4: PRODUCT DETAIL -->
+            <div id="page-detail" class="page space-y-3">
+                <img src="https://images.unsplash.com/photo-1589301760014-d929f3979dbc?auto=format&fit=crop&w=500&q=80" class="w-full h-40 object-cover rounded-2xl shadow">
+                <div>
+                    <div class="flex justify-between items-start">
+                        <div>
+                            <h3 class="font-bold text-base text-gray-800">ข้าวผัดกะเพราหมูกรอบ</h3>
+                            <p class="text-xs text-gray-500">ร้านป้าแต๋น ครัวเทคนิคสว่าง</p>
+                        </div>
+                        <span class="text-base font-bold text-sotc-blue">฿45</span>
+                    </div>
+                </div>
+                <div class="bg-white p-3 rounded-xl border space-y-2 text-xs">
+                    <h4 class="font-bold text-gray-800">ท็อปปิ้งเพิ่มเติม</h4>
+                    <label class="flex justify-between items-center"><span class="text-gray-600"><input type="checkbox" checked class="mr-2 accent-sotc-blue"> ไข่ดาวทรงเครื่อง</span> <span>+฿10</span></label>
+                    <label class="flex justify-between items-center"><span class="text-gray-600"><input type="checkbox" class="mr-2 accent-sotc-blue"> เพิ่มหมูกรอบพิเศษ</span> <span>+฿15</span></label>
+                </div>
+                <div class="bg-white p-3 rounded-xl border text-xs">
+                    <h4 class="font-bold text-gray-800 mb-1">หมายเหตุถึงร้านค้า</h4>
+                    <input type="text" placeholder="เช่น เผ็ดน้อย, ไม่ใส่ผักชี..." class="w-full p-2 border rounded-lg bg-gray-50 text-xs">
+                </div>
+                <button onclick="showPage('page-cart')" class="w-full bg-sotc-yellow text-sotc-dark font-bold py-2.5 rounded-xl text-xs shadow-md hover:bg-sotc-gold">
+                    เพิ่มลงตะกร้า • ฿55
+                </button>
+            </div>
+
+            <!-- PAGE 5: CART -->
+            <div id="page-cart" class="page space-y-3">
+                <h3 class="font-bold text-sm text-gray-800 border-b pb-2">ตะกร้าสินค้าของคุณ (2 รายการ)</h3>
+                <div class="space-y-2">
+                    <div class="bg-white p-2.5 rounded-xl border flex items-center justify-between text-xs">
+                        <div class="flex items-center space-x-2">
+                            <img src="https://images.unsplash.com/photo-1589301760014-d929f3979dbc?auto=format&fit=crop&w=100&q=80" class="w-12 h-12 rounded-lg object-cover">
+                            <div>
+                                <h4 class="font-bold text-gray-800">กะเพราหมูกรอบ + ไข่ดาว</h4>
+                                <span class="text-sotc-blue font-bold">฿55</span>
+                            </div>
+                        </div>
+                        <span class="bg-gray-100 px-2 py-1 rounded font-bold">x1</span>
+                    </div>
+                </div>
+                <button onclick="showPage('page-checkout')" class="w-full bg-sotc-blue text-white font-bold py-3 rounded-xl text-xs shadow-md hover:bg-sotc-dark">
+                    ดำเนินการชำระเงิน (฿55)
+                </button>
+            </div>
+
+            <!-- PAGE 6: CHECKOUT & PAYMENT -->
+            <div id="page-checkout" class="page space-y-3 text-center">
+                <h3 class="font-bold text-sm text-gray-800">สแกนชำระเงินผ่าน PromptPay</h3>
+                <div class="bg-white p-4 rounded-2xl border shadow-sm inline-block">
+                    <div class="bg-sotc-dark text-white text-[10px] py-1 px-3 rounded-t-lg font-bold">พร้อมเพย์ - วิทยาลัยเทคนิคสว่างแดนดิน</div>
+                    <img src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=SOTC-FOOD-ORDER-PAYMENT" class="w-36 h-36 mx-auto my-2 border p-1">
+                    <p class="font-bold text-sotc-blue text-sm">ยอดชำระ: ฿55.00</p>
+                </div>
+                <button onclick="showPage('page-tracking')" class="w-full bg-sotc-yellow text-sotc-dark font-bold py-2.5 rounded-xl text-xs shadow-md">
+                    ยืนยันการแนบสลิป & ส่งคำสั่งซื้อ
+                </button>
+            </div>
+
+            <!-- PAGE 7: ORDER TRACKING -->
+            <div id="page-tracking" class="page space-y-3 text-center">
+                <div class="bg-white p-4 rounded-2xl border shadow-sm space-y-3">
+                    <div class="w-12 h-12 bg-sotc-lightblue text-sotc-blue rounded-full flex items-center justify-center mx-auto text-xl animate-bounce">
+                        <i class="fa-solid fa-utensils"></i>
+                    </div>
+                    <h3 class="font-bold text-sm text-gray-800">ร้านค้ากำลังปรุงอาหาร...</h3>
+                    <p class="text-xs text-gray-500">หมายเลขออเดอร์: #SOTC-8892</p>
+                    <div class="w-full bg-gray-200 rounded-full h-2">
+                        <div class="bg-sotc-yellow h-2 rounded-full w-2/3"></div>
+                    </div>
+                    <p class="text-[11px] font-bold text-sotc-blue">คาดว่าจะเสร็จในอีก 8 นาที</p>
+                </div>
+            </div>
+
+            <!-- PAGE 8: ORDER HISTORY -->
+            <div id="page-history" class="page space-y-3">
+                <h3 class="font-bold text-sm text-gray-800 border-b pb-2">ประวัติการสั่งซื้อย้อนหลัง</h3>
+                <div class="bg-white p-3 rounded-xl border text-xs space-y-2">
+                    <div class="flex justify-between font-bold text-gray-800">
+                        <span>ออเดอร์ #SOTC-7710</span>
+                        <span class="text-green-600">สำเร็จแล้ว</span>
+                    </div>
+                    <p class="text-[10px] text-gray-500">20 กรกฎาคม 2026 • 12:15 น.</p>
+                    <p class="text-gray-700">ข้าวผัดหมู + ชาเย็น (2 รายการ)</p>
+                    <div class="flex justify-between items-center border-t pt-2 font-bold">
+                        <span>ยอดรวม: ฿65</span>
+                        <button onclick="showPage('page-detail')" class="bg-sotc-lightblue text-sotc-blue px-2.5 py-1 rounded-lg text-[10px]">สั่งซ้ำอีกครั้ง</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PAGE 9: NOTIFICATIONS -->
+            <div id="page-notifications" class="page space-y-2">
+                <h3 class="font-bold text-sm text-gray-800 border-b pb-2">การแจ้งเตือน</h3>
+                <div class="bg-blue-50 border-l-4 border-sotc-blue p-2.5 rounded-r-xl text-xs space-y-0.5">
+                    <h4 class="font-bold text-sotc-dark">อาหารของคุณพร้อมรับแล้ว!</h4>
+                    <p class="text-[11px] text-gray-600">รับอาหารได้ที่ ช่องที่ 3 ร้านป้าแต๋น</p>
+                    <span class="text-[9px] text-gray-400">10 นาทีที่แล้ว</span>
+                </div>
+            </div>
+
+            <!-- PAGE 10: USER PROFILE -->
+            <div id="page-profile" class="page space-y-3">
+                <div class="bg-white p-4 rounded-2xl border text-center space-y-2">
+                    <div class="w-16 h-16 bg-sotc-blue text-sotc-yellow rounded-full flex items-center justify-center mx-auto text-2xl font-bold shadow">
+                        <i class="fa-solid fa-user-graduate"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-sm text-gray-800">นายสมชาย ช่างไอที</h3>
+                        <p class="text-xs text-gray-500">นักเรียนระดับชั้น ปวช.2 แผนกคอมพิวเตอร์</p>
+                    </div>
+                </div>
+                <div class="bg-white rounded-xl border divide-y text-xs">
+                    <div class="p-3 flex justify-between items-center"><span>รหัสนักศึกษา</span> <span class="font-bold text-sotc-blue">6630123999</span></div>
+                    <div class="p-3 flex justify-between items-center"><span>เบอร์โทรศัพท์</span> <span class="font-bold text-gray-700">081-234-5678</span></div>
+                </div>
+                <button onclick="showPage('page-home')" class="w-full bg-red-50 text-red-600 font-bold py-2 rounded-xl text-xs border border-red-200">
+                    ออกจากระบบ
+                </button>
+            </div>
+
+        </main>
+
+        <!-- BOTTOM NAVIGATION (Quick Switch 4 Core Pages) -->
+        <nav class="bg-white border-t border-gray-200 grid grid-cols-4 py-2 absolute bottom-0 left-0 right-0 z-30 shadow-lg">
+            <button onclick="showPage('page-home')" id="nav-page-home" class="nav-btn text-sotc-blue font-bold flex flex-col items-center">
+                <i class="fa-solid fa-house text-base"></i><span class="text-[9px] mt-0.5">หน้าแรก</span>
+            </button>
+            <button onclick="showPage('page-restaurants')" id="nav-page-restaurants" class="nav-btn text-gray-400 hover:text-sotc-blue flex flex-col items-center">
+                <i class="fa-solid fa-store text-base"></i><span class="text-[9px] mt-0.5">ร้านค้า</span>
+            </button>
+            <button onclick="showPage('page-cart')" id="nav-page-cart" class="nav-btn text-gray-400 hover:text-sotc-blue flex flex-col items-center relative">
+                <i class="fa-solid fa-basket-shopping text-base"></i><span class="text-[9px] mt-0.5">ตะกร้า</span>
+                <span class="absolute top-0 right-5 bg-sotc-yellow text-sotc-dark text-[8px] font-black w-3.5 h-3.5 rounded-full flex items-center justify-center">2</span>
+            </button>
+            <button onclick="showPage('page-profile')" id="nav-page-profile" class="nav-btn text-gray-400 hover:text-sotc-blue flex flex-col items-center">
+                <i class="fa-solid fa-user text-base"></i><span class="text-[9px] mt-0.5">โปรไฟล์</span>
+            </button>
+        </nav>
+
+    </div>
+
+    <!-- JS INTERACTION LOGIC -->
+    <script>
+        function showPage(pageId) {
+            // Hide all pages
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            
+            // Show target page
+            const target = document.getElementById(pageId);
+            if(target) target.classList.add('active');
+
+            // Reset bottom nav highlights
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.classList.remove('text-sotc-blue', 'font-bold');
+                btn.classList.add('text-gray-400');
+            });
+
+            // Highlight corresponding nav item if exists
+            const activeNav = document.getElementById(`nav-${pageId}`);
+            if(activeNav) {
+                activeNav.classList.remove('text-gray-400');
+                activeNav.classList.add('text-sotc-blue', 'font-bold');
+            }
+        }
+
+        function toggleMenu() {
+            const drawer = document.getElementById('side-drawer');
+            drawer.classList.toggle('hidden');
+        }
+
+        function navAndClose(pageId) {
+            showPage(pageId);
+            toggleMenu();
+        }
+    </script>
+</body>
+</html>
